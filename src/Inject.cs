@@ -84,7 +84,11 @@ namespace Cruce
         {
             var i = new INPUT[1];
             i[0].type = 1;
-            bool byVk = scan == 0 || vk == 0x13 || (vk >= 0xA6 && vk <= 0xB7);
+            // Numeric keypad (non-extended scan 0x47-0x53): by scan code, the controlled PC's own NumLock decides digit
+            // or arrow, and a laptop usually boots with it off, so the desktop's numpad typed arrows/Home/End there.
+            // By virtual key it does what the sender's keypad meant (VK_NUMPAD1 is "1" regardless of NumLock).
+            bool numpad = !ext && (scan & 0xFF) >= 0x47 && (scan & 0xFF) <= 0x53;
+            bool byVk = scan == 0 || vk == 0x13 || (vk >= 0xA6 && vk <= 0xB7) || numpad;
             i[0].u.ki.wVk = (ushort)(byVk ? vk : 0);
             i[0].u.ki.wScan = (ushort)(scan & 0xFF);
             i[0].u.ki.dwFlags = (byVk ? 0 : K_SCAN) | (ext ? K_EXT : 0) | (up ? K_UP : 0);

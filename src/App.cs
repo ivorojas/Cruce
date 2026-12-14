@@ -166,7 +166,7 @@ namespace Cruce
 
     public sealed class AppController
     {
-        public const string Version = "1.34";
+        public const string Version = "1.35";
 
         readonly Application app;
         public readonly Config Cfg;
